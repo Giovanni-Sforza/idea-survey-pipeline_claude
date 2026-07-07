@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.tmp/
+idea-survey
+proposal
+tests
+!tools/tests/
+!tools/tests/**
+tmp
+CLAUDE*
+!CLAUDE.md
+!CLAUDE_CODE_MIGRATION_PLAN.md
+.kimi

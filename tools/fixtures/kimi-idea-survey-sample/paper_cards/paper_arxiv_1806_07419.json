@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.1",
+  "paper_key": "paper_arxiv_1806_07419",
+  "metadata": {
+    "title": "Automatic Design of Task-specific Robotic Arms",
+    "authors": ["Ruta Desai", "Margarita Safonova", "Katharina Muelling", "Stelian Coros"],
+    "year": 2018,
+    "venue": "arXiv",
+    "arxiv_id": "1806.07419",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1806.07419"
+  },
+  "one_line_thesis": "本文提出一种基于A*启发式搜索的交互式计算设计系统，能够根据用户指定的末端执行器目标运动轨迹，从模块化零件库中自动生成最简可行的任务专用机械臂设计。",
+  "method_summary": "该论文将机械臂自动设计建模为组合树搜索问题：以底座为根节点，逐层递归添加兼容的模块化零件构建设计空间。系统采用A*算法进行高效搜索，以零件数量作为复杂度成本、以逆运动学误差作为任务适配启发式，并通过虚拟末端执行器保证启发式的可采纳性。作者开发了双窗口交互式GUI，在多种轨迹跟踪场景中验证了系统自动生成的设计不仅100%有效，且通常比人工设计更简洁。",
+  "core_contributions": [
+    "首次将模块化机械臂的自动设计建模为以任务轨迹为目标的A*搜索问题，支持从离散零件库中生成完整设计。",
+    "提出以逆运动学误差为核心的可采纳启发式函数，并通过虚拟末端执行器保证A*搜索的最优性保证。",
+    "开发了支持手动设计、自动设计和物理仿真任务定义的双窗口交互式GUI。",
+    "实验验证了系统自动生成的设计在无障碍场景下100%有效，且经常找到比人工设计自由度更低的简化方案。"
+  ],
+  "core_claims": [
+    {
+      "claim": "给定目标轨迹和模块化零件库，A*搜索能够在组合爆炸的设计空间中高效生成最简可行的机械臂设计。",
+      "category": "Method",
+      "evidence_pointer": "Figure 2 + Equation 1–3"
+    },
+    {
+      "claim": "以逆运动学误差为启发式、虚拟末端执行器为保证的A*搜索具有可采纳性，能找到零件数最少的最优设计。",
+      "category": "Method",
+      "evidence_pointer": "Equation 2–3"
+    },
+    {
+      "claim": "自动生成的设计在无障碍环境中100%有效，且部分案例的自由度显著低于原始人工设计。",
+      "category": "Result",
+      "evidence_pointer": "Figure 3–4"
+    }
+  ],
+  "technical_route": {
+    "route_label": "A* tree search with IK-heuristic for modular robot arm synthesis",
+    "problem_addressed": "商用机械臂无法针对专门任务重新配置，而现有模块化零件缺乏自动设计工具。",
+    "method_family": "Combinatorial heuristic search / kinematic synthesis"
+  },
+  "experimental_setting": {
+    "task": "给定末端执行器目标轨迹，从模块化零件库自动生成最简机械臂设计",
+    "datasets": [],
+    "compute_reported": null,
+    "scale_reported": null,
+    "code_available": false,
+    "data_available": false
+  },
+  "quantitative_results": [
+    {
+      "metric": "success rate",
+      "value": "100%",
+      "setting": "validation against manually created designs",
+      "is_headline": true,
+      "source_in_deep_analysis": "Figure 4"
+    },
+    {
+      "metric": "generation time",
+      "value": "~1–5 s",
+      "setting": "various trajectory following scenarios, obstacle-free",
+      "is_headline": false,
+      "source_in_deep_analysis": "Figure 3"
+    }
+  ],
+  "novelty_signals": {
+    "specific_mechanism": "将模块化机械臂自动设计建模为A*树搜索，以零件数量δ(D_N)作为路径成本g(N)，以逆运动学误差E_IK(D_N,T)作为启发式h(N)，并通过为中间节点附加虚拟末端执行器保证启发式的可采纳性。",
+    "setting_constraints": "适用于由预定义模块化零件库（执行器、连杆、连接件）构成的机械臂设计；目标为单条末端执行器SE(3)轨迹；未显式处理环境碰撞约束与动力学约束。",
+    "what_authors_claim_is_novel": "首次提出交互式计算设计系统，能够根据高层任务描述和环境约束，利用模块化可重构零件库自动生成任务专用的机械臂设计。"
+  },
+  "feasibility_signals": {
+    "demonstrated_to_work_when": [
+      "无障碍环境中的单条末端执行器轨迹跟踪任务",
+      "使用NREC模块化执行器等标准零件库",
+      "2–4自由度量级的机械臂设计"
+    ],
+    "demonstrated_to_fail_when": [],
+    "reported_failure_modes": [],
+    "implementation_cost_qualitative": "medium",
+    "engineering_complexity_qualitative": "medium"
+  },
+  "gap_signals": [
+    "需要集成运动规划器来处理有大量障碍物的复杂场景。",
+    "当前系统仅针对单条目标轨迹优化，未来需扩展到多条轨迹的设计综合。",
+    "当前聚焦机械臂，但方法可扩展至其他机器人系统（如移动机器人、腿式机器人）。",
+    "IK误差计算未显式考虑环境碰撞约束。"
+  ],
+  "limitations_acknowledged": [
+    "无运动规划集成：当前目标轨迹是用户直接指定的，复杂场景需要运动规划器。",
+    "单轨迹限制：当前仅针对单条目标轨迹优化。",
+    "仅限机械臂：当前聚焦机械臂合成，但认为方法具有通用性。",
+    "无碰撞约束：IK误差计算未显式考虑环境碰撞。"
+  ],
+  "limitations_observed": [
+    "维度灾难：随着零件库增大或目标轨迹所需DOF增加，搜索树仍会指数增长，论文未提供理论分析或最坏情况保证。",
+    "零件库依赖性：方法严重依赖预定义的零件库和连接规则，无法生成超出库能力的设计。",
+    "IK局部最优：每个节点的IK误差通过优化求解，可能受局部最优影响，导致启发式估计不准确。",
+    "未考虑动力学：设计综合仅基于运动学，未考虑惯性、扭矩、速度限制等动力学因素。"
+  ],
+  "key_figures": [
+    {
+      "figure_id": "fig1",
+      "caption_excerpt": "Graphical User Interface",
+      "relative_path": "figures/ui3.png",
+      "why_matters": "展示交互式双窗口GUI，集成零件选择、机器人组装与物理仿真任务定义，支撑系统实用性主张。"
+    },
+    {
+      "figure_id": "fig2",
+      "caption_excerpt": "Method Overview",
+      "relative_path": "figures/overview3.png",
+      "why_matters": "可视化组合设计空间与A*树搜索架构，是核心方法的核心支撑图。"
+    },
+    {
+      "figure_id": "fig3",
+      "caption_excerpt": "Automatically Synthesized Designs for Various Trajectories",
+      "relative_path": "figures/results1.png",
+      "why_matters": "证明系统能为不同复杂度轨迹自动合成适当自由度的机械臂，展示设计多样性与生成速度。"
+    },
+    {
+      "figure_id": "fig4",
+      "caption_excerpt": "Validation Against Manually Created Designs",
+      "relative_path": "figures/results4.png",
+      "why_matters": "通过与人工设计对比，验证自动生成设计不仅有效且往往更简洁，是最具说服力的证据。"
+    }
+  ],
+  "key_equations": [
+    {
+      "equation_id": "eq1",
+      "latex": "f(N) = g(N) + h(N)",
+      "what_it_expresses": "A*搜索总成本函数，平衡已发生成本与预计剩余成本。",
+      "why_matters": "整个自动设计算法的数学核心，决定搜索方向的优先级。"
+    },
+    {
+      "equation_id": "eq2",
+      "latex": "g(N) = \\delta(\\mathcal{D}_N),\\; h(N) = \\mathcal{E}_{IK}(\\mathcal{D}_N, \\mathcal{T})",
+      "what_it_expresses": "将A*成本分解为设计复杂度（零件数量）与任务适配度（逆运动学误差）。",
+      "why_matters": "方法的具体实现，驱动搜索偏好简单且能有效跟踪轨迹的设计。"
+    },
+    {
+      "equation_id": "eq3",
+      "latex": "\\mathcal{E}_{IK}(\\mathcal{D}, \\mathcal{T}) = \\min_{\\mathbf{q}_i} \\sum_{i}^{n} \\Delta(\\mathcal{T}_i,e_i)^2",
+      "what_it_expresses": "计算设计跟踪目标轨迹的逆运动学误差，通过优化关节构型最小化末端执行器位姿偏差。",
+      "why_matters": "启发式函数h(N)的计算基础，直接决定搜索方向优劣。"
+    }
+  ],
+  "key_tables": [],
+  "relevance_at_first_analysis": {
+    "topic": "微分几何与流形在机器人中的应用",
+    "direct_relevance": "Tangential",
+    "reusable_elements": [
+      "模块化设计抽象（零件-连接图）",
+      "任务驱动的设计评估协议（末端执行器轨迹跟踪）",
+      "交互式GUI框架（双窗口架构）"
+    ],
+    "gaps_left_for_user": [
+      "设计成本函数未利用可操作性流形或动能度量等几何工具",
+      "搜索过程将设计空间视为离散组合树而非连续配置空间流形",
+      "末端执行器轨迹位于SE(3)但未利用其李群结构进行插值与优化"
+    ],
+    "note": "本文与微分几何的直接关联较弱，但在机器人设计自动化方向留下了明确的交叉创新空间。"
+  },
+  "provenance": {
+    "deep_analysis_path": "idea-survey/literature-deep/paper_arxiv_1806_07419/deep_analysis.md",
+    "deep_analysis_mtime_utc": "2026-06-10T07:30:42Z",
+    "deep_analysis_status": "Completed",
+    "card_generated_at_utc": "2026-06-10T07:38:56Z",
+    "card_schema_version": "1.1",
+    "distiller_notes": "Source deep analysis is 394 lines, well under ReadFile cap; all sections read in one pass. No tables in paper."
+  }
+}

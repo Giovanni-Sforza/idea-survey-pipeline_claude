@@ -1,0 +1,29 @@
+{
+  "name": "kimi-idea-survey-sample",
+  "purpose": "Small fixture for Claude Code migration tests: paper-card schema checks, monitor development, and progressive-disclosure validation.",
+  "source_runtime_archive": "tmp/idea-survey.kimi-reference-20260705",
+  "extracted_from": {
+    "report": "idea-survey/landscape-report.md",
+    "paper_cards": [
+      "idea-survey/literature-deep/paper_arxiv_1603_03236/paper_card.json",
+      "idea-survey/literature-deep/paper_arxiv_1801_02854/paper_card.json",
+      "idea-survey/literature-deep/paper_arxiv_1806_07419/paper_card.json"
+    ]
+  },
+  "fixture_files": {
+    "report": "landscape-report.md",
+    "paper_cards": [
+      "paper_cards/paper_arxiv_1603_03236.json",
+      "paper_cards/paper_arxiv_1801_02854.json",
+      "paper_cards/paper_arxiv_1806_07419.json"
+    ]
+  },
+  "excluded": [
+    "deep_analysis.md",
+    "PDF files",
+    "page images",
+    "TeX source archives",
+    "generated figures",
+    "full literature-deep workspaces"
+  ]
+}
